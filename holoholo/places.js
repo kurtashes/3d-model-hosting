@@ -34,11 +34,11 @@ export const PLACES = [
   { id: 'temple', n: 'Wood Valley Temple', lon: -155.4685, lat: 19.2673, m: 'temple', t: 'A quiet Buddhist temple in the trees above Pāhala. Peacocks included.' },
   { id: 'punaluu', n: 'Punaluʻu Black Sand Beach', lon: -155.5045, lat: 19.1365, m: 'blacksand', t: 'Black sand, coconut palms and napping honu. Give the turtles plenty of room.' },
   { id: 'naalehu', n: 'Nāʻālehu', lon: -155.5861, lat: 19.0613, m: 'malasada', t: 'Sweet bread from the southernmost bakery in the USA.' },
-  { id: 'southpoint', n: 'South Point', lon: -155.681, lat: 18.9135, m: 'wind', t: 'Ka Lae, as far south as the fifty states go. Hold on to your hat.' },
+  { id: 'windmills', n: 'South Point windmills', lon: -155.681, lat: 18.9135, m: 'wind', scenery: true, t: '' }, // backdrop only: no sign, stamp or map dot
   { id: 'greensand', n: 'Papakōlea Green Sand Beach', lon: -155.6475, lat: 18.938, m: 'greensand', t: 'Sand made of olivine, like tiny green glass gems.' },
   { id: 'honaunau', n: 'Puʻuhonua o Hōnaunau', lon: -155.9095, lat: 19.421, m: 'hale', t: 'The place of refuge. Reach it, and all is forgiven.' },
   { id: 'cook', n: 'Captain Cook Monument', lon: -155.9325, lat: 19.4825, m: 'monument', t: 'A white obelisk on Kealakekua Bay, with spinner dolphins out front.' },
-  { id: 'bluehole', n: 'Blue Hole', lon: -155.6835, lat: 18.9185, m: 'bluehole', t: 'A hole in the lava at South Point with the ocean at the bottom. Jump in, the floaty has you.' },
+  { id: 'southpoint', n: 'South Point', lon: -155.6835, lat: 18.9185, m: 'seahole', t: 'Ka Lae, as far south as the fifty states go. Jump in the hole, the ocean is at the bottom and the floaty has you.' },
   { id: 'coffee', n: 'Kona Coffee Country', lon: -155.952, lat: 19.6225, m: 'coffee', t: 'Morning sun, afternoon clouds, perfect beans.' },
   { id: 'manta', n: 'Manta Ray Bay', lon: -155.9675, lat: 19.5595, m: 'manta', night: true, t: 'At night the lights bring plankton, and the plankton brings giants.' },
   { id: 'maunakea', n: 'Mauna Kea', lon: -155.469, lat: 19.8232, m: 'summit', t: 'Sacred summit, 13,803 feet up. Tread lightly and look at the stars.' },

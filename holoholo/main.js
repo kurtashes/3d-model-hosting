@@ -269,7 +269,7 @@ function loop(t) { requestAnimationFrame(loop); const dt = Math.min(.05, (t - la
 async function boot(st) {
   try {
     pxLabel(); if (document.fonts) await Promise.race([document.fonts.load('900 40px "Nunito"', 'Hāʻ'), new Promise(r => setTimeout(r, 2500))]).catch(() => { });
-    await W.load(p => { $('bar').style.width = p * 100 + '%'; }); scene.add(pm, rain); goodies(); makeBeacons(); setCar(save.car); drawMap(); hud();
+    await W.load(p => { $('bar').style.width = p * 100 + '%'; }); save.got = save.got.filter(id => W.places.some(p => p.id === id)); scene.add(pm, rain); goodies(); makeBeacons(); setCar(save.car); drawMap(); hud();
     const k = W.places[0]; toRoad(k.x, k.z + 40, PI); if (st?.x !== undefined) { place(st.x, st.z, st.a); hour = st.hour; }
     size(); tick(.016); gl.compile(scene, cam); ready = true; $('load').hidden = true; $('start').hidden = false; $('start').focus(); if (st?.play) go(); requestAnimationFrame(loop);
     self.game = { P, W, place, toRoad, tick, render, cam, go, save, set hour(h) { hour = h; }, get hour() { return hour; }, gl, K, drive };

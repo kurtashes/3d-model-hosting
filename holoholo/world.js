@@ -273,7 +273,7 @@ const MODELS = {
   greensand() { const g = new T.Group(), k = kit(); for (let i = 0; i < 26; i++) k.add(new T.OctahedronGeometry(.5 + rnd() * .5), i % 3 ? '#8fd14a' : '#c7f06a', rnd() * 30 - 15, .4, rnd() * 18 - 9, rnd() * 3, rnd() * 3); for (let i = 0; i < 9; i++) { const a = Math.PI + i / 8 * Math.PI; k.ball(i % 2 ? '#c9a06a' : '#b58a5a', Math.cos(a) * 20, .5, Math.sin(a) * 14 - 2, 5 + (i % 3) * .9, .85, 1, 0); } g.add(k.mesh()); return g; },
   hale() { const g = new T.Group(), k = kit(); [[-7, 0, 1.2], [4, -4, 1], [11, 3, .8]].forEach(([x, z, s]) => { k.box('#8a5f3d', x, 1 * s, z, 5.6 * s, 2 * s, 7 * s).add(new T.CylinderGeometry(.1, 5 * s, 6 * s, 4), '#d1a860', x, 5 * s, z, 0, .785, 0, .9, 1, 1.15); }); for (let i = 0; i < 14; i++) k.box('#5a4d58', i * 2.4 - 16, 1.1, -11, 2.5, 2.4 + (i % 3) * .3, 2.6); for (let i = 0; i < 10; i++) k.cyl('#a9794f', i * 1.2 - 6, 1.3, 8, .2, 2.6, .16, 5); g.add(k.mesh()); g.R = 10; return g; },
   monument() { const g = new T.Group(); g.add(kit().box('#e9e4f0', 0, .5, 0, 6, 1, 6).box('#fff', 0, 1.6, 0, 3.4, 1.4, 3.4).add(new T.CylinderGeometry(.8, 1.4, 9, 4), '#fff', 0, 6.6, 0, 0, .785, 0).add(new T.ConeGeometry(.82, 1.5, 4), '#fff', 0, 11.8, 0, 0, .785, 0).mesh()); g.R = 3; return g; },
-  bluehole() { // a puka in the lava, with sea water at the bottom
+  seahole() { // a puka in the lava, with sea water at the bottom
     const g = new T.Group(), k = kit(), disc = (r, y, c) => { const m = new T.Mesh(new T.CircleGeometry(r, 24).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: c })); m.position.y = y; g.add(m); return m; };
     disc(6.2, .3, '#1c1230'); const m = disc(5.1, .36, '#0c49b8'), n = disc(3.1, .42, '#23b6e6');
     for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283; k.ball(i % 2 ? '#51465a' : '#6b5c66', Math.cos(a) * 6.9, .1, Math.sin(a) * 6.9, 1.3 + (i % 3) * .25, .62, 1, 0); }
@@ -308,6 +308,7 @@ function landmarks() {
     const c = Math.cos(g.rotation.y), s = Math.sin(g.rotation.y); for (const [a, b, r] of g.C || (g.R && !g.C ? [[0, 0, g.R * .62]] : [])) { addCollider(x + a * c + b * s, z - a * s + b * c, r, 12).b = 1; }
     if (p.m !== 'none') LP.push([x, z, (g.R || 12) + 5]);
     for (const [a, b, d] of g.steam || []) steamers.push([x + a * c + d * s, g.position.y + b, z - a * s + d * c]);
+    if (p.scenery) continue;
     if (!g.sea || !g.noOff) { const sg = sign(p.n); let sp = null, sc = 1e9; for (const q of [-1, 1]) for (const al of [10, -10, 16, -16, 24, -24]) for (const w of [5.5, 7.5]) { const X = o.x + nx * q * (nr.r.w + w) + o.dx * al, Z = o.z + nz * q * (nr.r.w + w) + o.dz * al, c = Math.max(0, nr.r.w + 4.5 - nearestRoadCheap(X, Z)) * 9 + Math.abs(hAt(X, Z) - hAt(o.x, o.z)) + (LP.some(v => Math.hypot(v[0] - X, v[1] - Z) < v[2]) ? 20 : 0) + Math.abs(al) * .1 + w * .1; if (c < sc) { sc = c; sp = [X, Z]; } }
       sg.position.set(sp[0], hAt(...sp) - .2, sp[1]); sg.rotation.y = Math.atan2(o.dx, o.dz) + .25; scene.add(sg); LP.push([sp[0], sp[1], 6]); }
     places.push({ ...p, x: stamp[0], z: stamp[1], y: Math.max(.4, hAt(...stamp)), mx: x, mz: z, road: nr });
