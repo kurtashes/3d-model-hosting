@@ -5,7 +5,7 @@ A toy-sized, pixel-styled 3D driving game around the Big Island of Hawaiʻi. No 
 - `main.js` driving, camera, light, rules, HUD
 - `world.js` terrain, roads, sea, sky, plants, towns, landmark models
 - `models.js` cars, plants, houses, animals
-- `places.js` every stop, town and secret elevator (edit this to move or add places; `guess: true` marks unconfirmed locations)
+- `places.js` every stop, town and secret elevator (edit this to move or add places)
 - `audio.js` synthesised music and effects
 - `data/heights.json` elevation grid in tenths of a unit, vertically exaggerated
 - `data/roads.json` main roads, simplified for toy scale

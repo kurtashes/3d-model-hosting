@@ -1,5 +1,4 @@
 // Every stop on the island. lon/lat are real; dx/dz nudge a model off the road in game units.
-// guess:true marks spots whose real location still needs a local's word.
 export const TOWNS = [ // name, lon, lat, houses, radius
   ['Kailua-Kona', -155.992, 19.642, 46, 95], ['Hilo', -155.082, 19.715, 64, 120], ['Waimea', -155.668, 20.022, 26, 70], ['Hāwī', -155.834, 20.237, 14, 42], ['Kapaʻau', -155.80, 20.233, 10, 36],
   ['Honokaʻa', -155.465, 20.077, 16, 50], ['Laupāhoehoe', -155.232, 19.985, 8, 45], ['Honomū', -155.115, 19.872, 9, 40], ['Pāhoa', -154.95, 19.495, 18, 50], ['Keaʻau', -155.037, 19.622, 12, 48],
@@ -26,7 +25,7 @@ export const PLACES = [
   { id: 'kaumana', n: 'Kaūmana Caves', lon: -155.1307, lat: 19.688, m: 'cave', t: 'A lava tube from the 1881 flow that nearly reached Hilo.' },
   { id: 'pahoa', n: 'Lava Tree', lon: -154.9023, lat: 19.4837, m: 'lavatree', t: 'Lava hugged the ʻōhiʻa trees here and left stone statues behind.' },
   { id: 'pohoiki', n: 'Pohoiki', lon: -154.842, lat: 19.4585, m: 'pohoiki', t: 'A brand-new black sand beach from 2018, with warm ponds behind it.' },
-  { id: 'flame', n: 'Eternal Flame', lon: -154.952, lat: 19.436, m: 'flame', guess: true, t: 'A little fire that never goes out. Good for marshmallows.' },
+  { id: 'flame', n: 'Eternal Flame', lon: -155.262, lat: 19.431, m: 'flame', t: 'A little fire up at Volcano that never goes out.' },
   { id: 'kalapana', n: 'Kalapana', lon: -154.9707, lat: 19.3615, m: 'market', t: 'Live music at the end of the road, next to the newest land there is.' },
   { id: 'winery', n: 'Volcano Winery', lon: -155.2848, lat: 19.4456, m: 'winery', t: 'Grapes, guava and honey wine, grown on a volcano. The gecko is driving.' },
   { id: 'nahuku', n: 'Nāhuku Lava Tube', lon: -155.2389, lat: 19.4138, m: 'cave', t: 'A river of lava once ran through here. Now it is ferns and drips.' },
@@ -39,7 +38,7 @@ export const PLACES = [
   { id: 'greensand', n: 'Papakōlea Green Sand Beach', lon: -155.6475, lat: 18.938, m: 'greensand', t: 'Sand made of olivine, like tiny green glass gems.' },
   { id: 'honaunau', n: 'Puʻuhonua o Hōnaunau', lon: -155.9095, lat: 19.421, m: 'hale', t: 'The place of refuge. Reach it, and all is forgiven.' },
   { id: 'cook', n: 'Captain Cook Monument', lon: -155.9325, lat: 19.4825, m: 'monument', t: 'A white obelisk on Kealakekua Bay, with spinner dolphins out front.' },
-  { id: 'bluehole', n: 'Blue Hole', lon: -155.948, lat: 19.476, m: 'bluehole', guess: true, t: 'Deep, round and very blue. Your floaty can handle it.' },
+  { id: 'bluehole', n: 'Blue Hole', lon: -155.6835, lat: 18.9185, m: 'bluehole', t: 'A hole in the lava at South Point with the ocean at the bottom. Jump in, the floaty has you.' },
   { id: 'coffee', n: 'Kona Coffee Country', lon: -155.952, lat: 19.6225, m: 'coffee', t: 'Morning sun, afternoon clouds, perfect beans.' },
   { id: 'manta', n: 'Manta Ray Bay', lon: -155.9675, lat: 19.5595, m: 'manta', night: true, t: 'At night the lights bring plankton, and the plankton brings giants.' },
   { id: 'maunakea', n: 'Mauna Kea', lon: -155.469, lat: 19.8232, m: 'summit', t: 'Sacred summit, 13,803 feet up. Tread lightly and look at the stars.' },

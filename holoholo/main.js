@@ -65,7 +65,7 @@ const cc3 = new T.Vector3();
 /* ---------- player ---------- */
 const P = { x: 0, y: 0, z: 0, a: 0, v: 0, slip: 0, vy: 0, air: 0, on: true, drift: 0, charge: 0, boost: 0, vis: 0, pitch: 0, roll: 0, sq: 1, sqv: 0, water: false, glide: false, steer: 0, hopped: 0, lift: null, bonk: 0, road: null };
 let car; function setCar(id) { if (car) scene.remove(car); const c = CARS.find(q => q.id === id) || CARS[0]; save.car = c.id; car = makeCar(c.id, c.color); scene.add(car); document.querySelectorAll('[data-car]').forEach(b => b.setAttribute('aria-pressed', b.dataset.car === c.id)); }
-function place(x, z, a) { Object.assign(P, { x, z, a, v: 0, vy: 0, slip: 0, drift: 0, charge: 0, boost: 0, lift: null, glide: false }); P.y = Math.max(W.hAt(x, z), 0) + .3; camA = a; camP.set(x - Math.sin(a) * 14, P.y + 8, z - Math.cos(a) * 14); }
+function place(x, z, a) { Object.assign(P, { x, z, a, v: 0, vy: 0, slip: 0, drift: 0, charge: 0, boost: 0, lift: null, hole: null, glide: false }); P.y = Math.max(W.hAt(x, z), 0) + .3; camA = a; camP.set(x - Math.sin(a) * 14, P.y + 8, z - Math.cos(a) * 14); }
 function toRoad(x, z, a) { const n = W.nearestRoad(x, z), o = W.at(n.r, n.r.cum[n.i]); let h = Math.atan2(o.dx, o.dz); if (a !== undefined && Math.cos(h - a) < 0) h += PI; place(o.x - Math.cos(h) * 2, o.z + Math.sin(h) * 2, h); }
 
 /* ---------- input ---------- */
@@ -89,7 +89,8 @@ function readPad() { const g = [...(navigator.getGamepads?.() || [])].find(Boole
 let lastS = 0;
 function drive(dt) {
   const steerIn = clamp((K.l ? 1 : 0) - (K.r ? 1 : 0) + M.x + (pad.x || 0), -1, 1), br = K.d || M.brake || pad.brake || 0, gas = touch && !br ? 1 : Math.max(K.u ? 1 : 0, pad.gas || 0), s = !!(K.s || M.drift || pad.drift); P.gas = gas;
-  if (P.lift) return ride(dt);
+  if (P.lift) return ride(dt); if (P.hole) return plunge(dt);
+  for (const o of W.holes) if (o.out && Math.hypot(o.x - P.x, o.z - P.z) < 4.6 && P.y < o.y + 1.2) { P.hole = { o, t: 0, y: P.y }; P.drift = P.boost = 0; P.glide = false; A.sfx.hop(); return; }
   P.steer = damp(P.steer, steerIn, 9, dt);
   const rd = W.rdAt(P.x, P.z), onRoad = P.on && rd < 11 && !P.water; const top = P.water ? 24 : P.glide ? 58 : onRoad ? 54 : 40, mx = P.boost > 0 ? (P.water ? 40 : 84) : top;
   if (P.boost > 0) { P.boost -= dt; P.v = damp(P.v, mx, 5, dt); }
@@ -126,6 +127,11 @@ function drive(dt) {
 }
 const lvl = c => c > 2.3 ? 3 : c > 1.3 ? 2 : c > .6 ? 1 : 0;
 function bounce(nx, nz, pen) { P.x += nx * pen; P.z += nz * pen; const into = -(Math.sin(P.a) * nx + Math.cos(P.a) * nz) * Math.sign(P.v || 1); if (into > .25 && Math.abs(P.v) > 8 && !P.bonk) { A.sfx.bonk(); P.sqv = 5; P.bonk = .35; P.boost = 0; puff(7, '#ffe14d', 7); P.v *= into > .75 ? -.3 : .62; P.drift = 0; } }
+function plunge(dt) { // down the hole, out of the sea
+  const h = P.hole, o = h.o; h.t += dt; P.v = 0; P.vis = 0;
+  if (h.t < .8) { P.x = damp(P.x, o.x, 9, dt); P.z = damp(P.z, o.z, 9, dt); P.a += dt * 9; P.y = h.y + 9 * h.t - 34 * h.t * h.t; if (!h.s && P.y < o.y - 1) { h.s = 1; A.sfx.splash(); for (let i = 0; i < 26; i++) spark(o.x + Math.random() * 6 - 3, o.y + .6, o.z + Math.random() * 6 - 3, Math.random() * 10 - 5, 9 + Math.random() * 11, Math.random() * 10 - 5, i % 2 ? '#ffffff' : '#7fe6ff', .9, .8, 20); } return; }
+  const [x, z, a] = o.out; P.hole = null; place(x, z, a); P.vy = 21; P.y = .6; P.on = false; P.hopped = .3; P.v = 14; P.water = true; A.sfx.splash(); puff(26, '#ffffff', 10); say('Cannonball!', 'You popped out in the ocean.', 2600);
+}
 function ride(dt) { // secret elevator
   const L = P.lift; L.t += dt; P.v = 0; const k = clamp(L.t / 4.2), e = k * k * (3 - 2 * k); P.x = damp(P.x, L.x, 6, dt); P.z = damp(P.z, L.z, 6, dt); P.y = lerp(L.y, L.top + 1, e) + .4; P.a += dt * 1.1; P.on = true; P.pitch = P.roll = 0;
   L.fx -= dt; if (L.fx < 0) { L.fx = .05; spark(P.x + Math.sin(L.t * 9) * 4, P.y - 1, P.z + Math.cos(L.t * 9) * 4, 0, 3, 0, ['#ff8ae0', '#fff27a', '#8ff5e0'][L.t * 20 % 3 | 0], .9, .6); }
@@ -188,7 +194,7 @@ const beacons = []; let near = null, regionT = 0, region = '';
 function makeBeacons() { const g = new T.CylinderGeometry(3.4, 3.4, 60, 12, 1, true).translate(0, 30, 0), rg = new T.TorusGeometry(4, .4, 6, 20).rotateX(PI / 2); for (const p of W.places) { const o = new T.Group(), a = new T.Mesh(g, new T.MeshBasicMaterial({ color: '#ff9ad5', transparent: true, opacity: .15, side: T.DoubleSide, depthWrite: false, fog: false })), b = new T.Mesh(rg, new T.MeshBasicMaterial({ color: '#ffe14d' })); b.position.y = 1; o.add(a, b); o.position.set(p.x, p.y, p.z); scene.add(o); beacons.push({ p, o, a, b }); } }
 function stamps() {
   for (const q of beacons) { const p = q.p, got = save.got.includes(p.id), d = Math.hypot(p.x - P.x, p.z - P.z); q.o.visible = !got && d < 900; if (q.o.visible) { q.b.position.y = 1.4 + Math.sin(time * 3) * .5; q.b.scale.setScalar(1 + Math.sin(time * 4) * .08); }
-    const r = p.m === 'manta' || p.m === 'bluehole' ? 24 : 9; if (!got && d < r && P.y - p.y < 14 && !P.lift) { if (p.night && night < .35) { if (near !== p.id) { near = p.id; say(p.n, 'They come out after dark. ' + (touch ? 'Tap the sun to skip ahead.' : 'Press T to skip ahead.'), 4200); } } else { save.got.push(p.id); store(); A.sfx.stamp(); puff(24, '#ffe14d', 11); hud(); stampCard(p); if (save.got.length === W.places.length) setTimeout(() => say('You drove the whole island!', 'Every stamp collected. Mahalo nui loa.', 8000), 6500); } } else if (near === p.id && d > 45) near = null; }
+    const r = p.m === 'manta' ? 24 : 9; if (!got && d < r && P.y - p.y < 14 && !P.lift) { if (p.night && night < .35) { if (near !== p.id) { near = p.id; say(p.n, 'They come out after dark. ' + (touch ? 'Tap the sun to skip ahead.' : 'Press T to skip ahead.'), 4200); } } else { save.got.push(p.id); store(); A.sfx.stamp(); puff(24, '#ffe14d', 11); hud(); stampCard(p); if (save.got.length === W.places.length) setTimeout(() => say('You drove the whole island!', 'Every stamp collected. Mahalo nui loa.', 8000), 6500); } } else if (near === p.id && d > 45) near = null; }
   for (const L of W.lifts) { L.cool = Math.max(0, (L.cool || 0) - .016); if (!P.lift && !L.cool && Math.hypot(L.x - P.x, L.z - P.z) < 4.6 && Math.abs(P.y - L.y) < 4) { P.lift = L; L.t = 0; L.fx = 0; A.sfx.lift(); say('Going up', 'You found ' + L.n + '.', 3000); } }
 }
 
@@ -240,7 +246,7 @@ const mapEl = $('mapIn'); function openMap() {
 }
 let chosen = null; function pickPlace(p, b) { chosen = p; mapEl.querySelectorAll('button').forEach(q => q.classList.toggle('sel', q === b)); $('goN').textContent = p.n; $('goT').textContent = p.t; $('go').hidden = false; }
 $('go').onclick = () => { if (!chosen) return; const p = chosen, n = p.road; close(); const back = Math.min(n.r.len, 40), c = n.r.cum[n.i], d = c > back ? c - back : Math.min(n.r.len, c + back), o = W.at(n.r, d), s = c > d ? 1 : -1, a = Math.atan2(o.dx * s, o.dz * s); place(o.x, o.z, a); say(p.n, 'Just up ahead.', 2200); };
-function openBook() { const L = $('list'); L.replaceChildren(...W.places.map(p => { const g = save.got.includes(p.id), li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); li.className = g ? 'got' : ''; b.textContent = p.n; s.textContent = g || p.guess ? p.t : p.night ? 'Not visited yet. Go at night.' : 'Not visited yet.'; li.append(b, s); return li; })); $('bookC').textContent = `${save.got.length} of ${W.places.length} stamps, ${save.flowers} plumeria, ${save.secrets.length} of ${W.lifts.length} secret elevators`; }
+function openBook() { const L = $('list'); L.replaceChildren(...W.places.map(p => { const g = save.got.includes(p.id), li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); li.className = g ? 'got' : ''; b.textContent = p.n; s.textContent = g ? p.t : p.night ? 'Not visited yet. Go at night.' : 'Not visited yet.'; li.append(b, s); return li; })); $('bookC').textContent = `${save.got.length} of ${W.places.length} stamps, ${save.flowers} plumeria, ${save.secrets.length} of ${W.lifts.length} secret elevators`; }
 let panel = null; function toggle(id) { if (panel === id) return close(); close(); panel = id; id === 'map' ? openMap() : openBook(); $(id).hidden = false; for (const k in K) K[k] = 0; $(id).querySelector('.x').focus(); }
 function close() { if (panel) { $(panel).hidden = true; panel = null; store(); cv.focus?.(); } }
 document.querySelectorAll('.x').forEach(b => b.onclick = close); $('bMap').onclick = () => toggle('map'); mm.onclick = () => toggle('map'); $('bBook').onclick = () => toggle('book');
