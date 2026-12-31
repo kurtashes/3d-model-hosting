@@ -22,7 +22,21 @@ The owner is from the Big Island. In the order they said it:
 8. **Less Super Mario / Nintendo, a bit more nostalgic.** This changes item 2: keep the toy scale, lose the arcade feel.
 9. **Focus on beauty and quality.**
 
-They also shared a video as a possible reference: https://www.youtube.com/watch?v=YKhldkWFodg. It could not be opened here (YouTube is blocked), so nobody has looked at it yet. Ask what they like about it.
+They also shared a video: **"25 Words to Make Your AI Game Look Better"** by Stefan 3D AI, https://www.youtube.com/watch?v=YKhldkWFodg. Only the title and channel could be read here, so its actual list of words is unknown. It fits item 9: it is about naming the visual qualities you want. Ask the owner to paste the transcript or the 25 words, then apply them to the look.
+
+Until then, these are common terms for the same job, matched to this game. They are Claude's own picks, **not** taken from the video:
+
+| Ask for | What it means here |
+|---|---|
+| Color grading | One warm, faded palette over the whole picture |
+| Golden hour, rim light | Low sun that outlines palms, cars and roofs |
+| Atmospheric perspective | Far hills go paler and bluer; Mauna Kea fades into haze |
+| Ambient occlusion | Soft dark where things meet the ground, so they stop looking pasted on |
+| Bloom, light shafts | A gentle glow around the sun, lanterns and lava |
+| Film grain, vignette | An old-photo finish, kept light |
+| Subsurface glow | Leaves that light up when the sun is behind them |
+| Color variation | No two trees or lawns the same flat green |
+| Silhouette, focal point | Each place reads at a glance, with one clear thing to look at |
 
 ## Status
 
