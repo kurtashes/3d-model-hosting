@@ -44,6 +44,28 @@ export const PLACES = [
   { id: 'maunakea', n: 'Mauna Kea', lon: -155.469, lat: 19.8232, m: 'summit', t: 'Sacred summit, 13,803 feet up. Tread lightly and look at the stars.' },
   { id: 'maunaloa', n: 'Mauna Loa Observatory', lon: -155.5765, lat: 19.5363, m: 'domes', t: 'The longest CO₂ record on Earth lives on the biggest active volcano on Earth.' },
   { id: 'saddle', n: 'Saddle Road', lon: -155.4655, lat: 19.688, m: 'saddle', t: 'The road between two giants. People say it is full of secrets.' },
+  // everyday places
+  { id: 'market', n: 'Hilo Farmers Market', lon: -155.0855, lat: 19.7235, m: 'market', t: 'Rambutan, orchids, hot musubi, and somebody’s auntie telling you which papaya is ready.' },
+  { id: 'bayfront', n: 'Hilo Bayfront', lon: -155.079, lat: 19.7275, m: 'canoes', t: 'Canoe clubs on the black sand, and practice until it is too dark to see.' },
+  { id: 'honolii', n: 'Honoliʻi', lon: -155.094, lat: 19.755, m: 'surfspot', t: 'River on one side, waves in the middle, the whole crew watching from the rail.' },
+  { id: 'onekahakaha', n: 'Onekahakaha Beach Park', lon: -155.04, lat: 19.737, m: 'pavilion', t: 'Shallow, sandy tide pools. Half of Hilo learned to swim here.' },
+  { id: 'imiloa', n: 'ʻImiloa', lon: -155.0887, lat: 19.7011, m: 'imiloa', t: 'The field trip with the shiny cones and the planetarium.' },
+  { id: 'macnut', n: 'Macadamia Nut Road', lon: -155.02, lat: 19.655, m: 'macnut', t: 'Rows and rows of trees, and free samples if you behaved.' },
+  { id: 'kolekole', n: 'Kolekole Gulch', lon: -155.119, lat: 19.883, m: 'pavilion', t: 'Down under the big highway bridge, where the cold stream meets the sea.' },
+  { id: 'theatre', n: 'Honokaʻa People’s Theatre', lon: -155.467, lat: 20.079, m: 'theatre', t: 'The big old movie house on Māmane Street. Get popcorn.' },
+  { id: 'hiilawe', n: 'Hiʻilawe Falls', lon: -155.605, lat: 20.088, m: 'falls', big: 1, t: 'Way in the back of Waipiʻo. No road, so make your own.' },
+  { id: 'ballpark', n: 'Waimea Ball Field', lon: -155.68, lat: 20.028, m: 'ballpark', t: 'Sideways rain, muddy cleats, extra innings.' },
+  { id: 'statue', n: 'Kamehameha Statue, Kapaʻau', lon: -155.80, lat: 20.2315, m: 'statue', t: 'The original, standing near where he was born. Look for the lei.' },
+  { id: 'coral', n: 'Queen K Coral Notes', lon: -155.975, lat: 19.80, m: 'coral', t: 'White coral on black lava. Names, hearts, happy birthdays, all along the highway.' },
+  { id: 'kiholo', n: 'Kīholo Bay', lon: -155.921, lat: 19.855, m: 'pavilion', t: 'Milky turquoise water and sleepy honu, a bumpy ride from the highway.' },
+  { id: 'puuwaawaa', n: 'Puʻu Waʻawaʻa', lon: -155.838, lat: 19.772, m: 'none', t: 'The wrinkly hill you always looked for on the drive to Waimea.' },
+  { id: 'hualalai', n: 'Top of Hualālai', lon: -155.866, lat: 19.689, m: 'none', t: 'The mountain behind Kona. All of town is down there somewhere.' },
+  { id: 'magicsands', n: 'Magic Sands', lon: -155.985, lat: 19.5945, m: 'surfspot', t: 'One big swell and the whole beach disappears. Then it comes back.' },
+  { id: 'bluechurch', n: 'Little Blue Church, Kahaluʻu', lon: -155.9672, lat: 19.5805, m: 'bluechurch', t: 'Tiny, blue and right on the water. Everyone has a cousin who got married here.' },
+  { id: 'painted', n: 'St. Benedict’s Painted Church', lon: -155.8892, lat: 19.4343, m: 'painted', t: 'Plain outside, a painted sky inside.' },
+  { id: 'milolii', n: 'Miloliʻi', lon: -155.91, lat: 19.187, m: 'canoes', t: 'Old fishing village at the bottom of a long, steep, twisty road.' },
+  { id: 'mill', n: 'Pāhala Sugar Mill Town', lon: -155.478, lat: 19.202, m: 'mill', t: 'Cane trucks, a tall smokestack and a whistle everyone set their watch by.' },
+  { id: 'maunaloatop', n: 'Mokuʻāweoweo', lon: -155.60, lat: 19.485, m: 'none', t: 'The very top of Mauna Loa. Nobody up here but you and the wind.' },
 ];
 // Secret elevators: drive onto the glowing pad.
 export const LIFTS = [

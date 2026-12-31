@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Holoholo Big Island</title>
-<meta name="claude:search" content="A 3D pixel-art driving game set on a toy-sized Big Island of Hawaiʻi. Drive the real highways in a chunky little car, drift, boost, float and glide, collect plumeria and stamp a passport at volcanoes, beaches and towns under big sunsets. Cartoon kart-racer look, open world, plays on keyboard, gamepad or touch.">
+<meta name="claude:search" content="A 3D pixel-art driving game set on a toy-sized Big Island of Hawaiʻi. Drive the real highways or roam off-road, and pin your own memories with photos in a chunky little car, drift, boost, float and glide, collect plumeria and passport stamps under big sunsets. Cartoon kart-racer look, open world, plays on keyboard, gamepad or touch.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
@@ -57,9 +57,13 @@ h1 span{display:block;font-size:.4em;color:var(--sun);letter-spacing:0;margin-to
 #mapIn i{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg) translate(9px,-9px);background:var(--sun);border:var(--b);pointer-events:none;z-index:2}
 #side p{margin-bottom:10px}#goN{font-size:24px;font-weight:900;line-height:1.05;min-height:26px}#go{background:var(--pink);color:#fff;width:100%;font-size:20px}
 #book .sheet{width:min(860px,100%)}#bookC{padding:0 20px 8px}#list{list-style:none;padding:4px 20px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+#scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}#scroll #list{overflow:visible}#scroll h3{font-weight:900;font-size:20px;padding:6px 20px 2px}
+#mems{list-style:none;padding:4px 20px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}#mems li{border:var(--b);border-radius:16px;padding:10px 14px;background:#ffdce8}#mems b{display:block;font-weight:900;font-size:18px;overflow-wrap:anywhere}#mems span{font-size:15px;display:block;overflow-wrap:anywhere}#mems img,#cardI{width:100%;border-radius:10px;border:2px solid var(--ink);display:block;margin-bottom:6px;image-rendering:auto}#mems div{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}#mems button{font-size:15px}
+#memo .sheet{width:min(460px,100%)}#mBody{padding:0 20px 18px;overflow-y:auto;display:grid;gap:6px}#mBody label{font-weight:900}#mBody input,#mBody textarea{font:inherit;color:var(--ink);background:#fff;border:var(--b);border-radius:12px;padding:9px 12px;width:100%;-webkit-user-select:text;user-select:text}#mBody textarea{resize:none}#mPrev{width:160px;border:var(--b);border-radius:10px}#mErr{color:#b3123f}#mErr:empty{display:none}#mSave{background:var(--pink);color:#fff;font-size:20px;margin-top:6px}#mNote{font-size:14px;color:#665a80}
+#mapIn button.mem{background:#ffb52e;border-radius:4px;transform:rotate(45deg)}#mapIn button.mem span{transform:translateX(-50%) rotate(-45deg);left:50%}
 #cred{padding:8px 20px 14px;font-size:14px;color:#665a80}
 #list li{border:3px dashed #b9b0cc;border-radius:16px;padding:10px 14px;color:#665a80}#list li.got{border:var(--b);background:#ffe9a3;color:var(--ink)}#list b{display:block;font-weight:900;font-size:18px;line-height:1.1;margin-bottom:2px}#list span{font-size:15px}
-@media(max-width:720px){#road{top:calc(var(--t) + 54px);font-size:16px;left:auto;right:var(--r);transform:translateX(130%)}#road.on{transform:none}#map .body{grid-template-columns:minmax(0,1fr);overflow-y:auto;justify-items:center}#mapIn{height:auto;width:min(100%,46vh)}#side{width:100%}#br{font-size:42px}.chip{font-size:17px;height:44px}h2{font-size:24px}#tl{flex-direction:column}#clock{display:none}#cars button{padding:4px 9px;font-size:15px}#card{top:calc(var(--t) + 236px)}#say{top:36%}#bBook,#bMap{padding:4px 10px}.sheet header button{padding:4px 10px;font-size:15px}h2{flex-basis:100%}}
+@media(max-width:720px){#road{top:calc(var(--t) + 54px);font-size:16px;left:auto;right:var(--r);transform:translateX(130%)}#road.on{transform:none}#map .body{grid-template-columns:minmax(0,1fr);overflow-y:auto;justify-items:center}#mapIn{height:auto;width:min(100%,46vh)}#side{width:100%}#br{font-size:42px}.chip{font-size:17px;height:44px}h2{font-size:24px}#tl{flex-direction:column}#clock{display:none}#bMemo{position:absolute;top:52px;left:108px;white-space:nowrap}#cars button{padding:4px 9px;font-size:15px}#card{top:calc(var(--t) + 236px)}#say{top:36%}#bBook,#bMap{padding:4px 10px}.sheet header button{padding:4px 10px;font-size:15px}h2{flex-basis:100%}}
 @media(max-height:560px){h1{font-size:64px}#keys{display:none}.touch #bl{top:auto;bottom:var(--bt)}.touch #tl{flex-direction:row}#card{top:calc(var(--t) + 62px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -70,13 +74,14 @@ h1 span{display:block;font-size:.4em;color:var(--sun);letter-spacing:0;margin-to
 <div class="hud" id="tl">
   <div class="chip" title="Plumeria collected"><svg viewBox="0 0 24 24"><g fill="#fff" stroke="#2b1b4d" stroke-width="1.5"><ellipse cx="12" cy="6" rx="3.6" ry="5"/><ellipse cx="12" cy="6" rx="3.6" ry="5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6" rx="3.6" ry="5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6" rx="3.6" ry="5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6" rx="3.6" ry="5" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="3.4" fill="#ffc928"/></svg><span id="nF">0</span></div>
   <div class="chip" title="Passport stamps"><svg viewBox="0 0 24 24"><path d="M12 22S4 14.5 4 9a8 8 0 0 1 16 0c0 5.500-8 13-8 13z" fill="#ff4f8b" stroke="#2b1b4d" stroke-width="2"/><circle cx="12" cy="9" r="3" fill="#fff"/></svg><span id="nS">0</span></div>
+  <button id="bMemo" title="Save a memory here (B)">+ Memory</button>
 </div>
 <div class="hud" id="road"><span id="roadR"></span><span id="roadN"></span></div>
 <div class="hud" id="tr"><button id="bTime" title="Skip ahead in the day"><span id="sunI"></span><span id="clock"></span></button><button id="bBook">Passport</button><button id="bMap">Map</button></div>
 <div class="hud" id="bl"><canvas id="mini" width="336" height="336" aria-label="Mini map, click for the full map"></canvas></div>
 <div class="hud" id="br"><span id="kmh">0</span><small>mph</small></div>
 <div class="hud" id="say" aria-live="polite"><div id="say1"></div><div id="say2"></div></div>
-<div class="hud" id="card"><span id="cardC"></span><b id="cardN"></b><span id="cardT"></span></div>
+<div class="hud" id="card"><img id="cardI" alt="" hidden><span id="cardC"></span><b id="cardN"></b><span id="cardT"></span></div>
 <div class="hud" id="touch"><button id="bBrake">Brake</button><button id="bDrift">Drift</button></div>
 <div id="stick" hidden><div id="knob"></div></div>
 
@@ -86,13 +91,18 @@ h1 span{display:block;font-size:.4em;color:var(--sun);letter-spacing:0;margin-to
     <div id="cars"><button data-car="bug">Beach Bug</button><button data-car="van">Surf Van</button><button data-car="truck">Lifted Truck</button></div>
     <div id="load"><span id="loadT">Raising the island</span><div><span id="bar"></span></div></div>
     <button id="start" hidden>Go holoholo</button>
-    <p id="keys"><span class="kb"><b>Arrows or WASD</b> drive, <b>Space</b> hop and drift, <b>T</b> skip time, <b>C</b> camera, <b>M</b> map, <b>R</b> back to road, <b>V</b> hide display</span><span class="tc">The car drives itself forward. <b>Left thumb</b> steers, <b>Drift</b> and turn for a boost.</span></p>
+    <p id="keys"><span class="kb"><b>Arrows or WASD</b> drive, <b>Space</b> hop and drift, <b>T</b> skip time, <b>C</b> camera, <b>M</b> map, <b>B</b> save a memory, <b>R</b> back to road, <b>V</b> hide display</span><span class="tc">The car drives itself forward. <b>Left thumb</b> steers, <b>Drift</b> and turn for a boost.</span></p>
   </div>
 </main>
 
 <div class="panel" id="map" hidden role="dialog" aria-label="Island map"><div class="sheet"><header><h2>Where to?</h2><button id="bHome">Back to road</button><button class="x">Close</button></header>
   <div class="body"><div id="mapIn"></div><div id="side"><p id="goN">Pick a dot</p><p id="goT">Pink stops are new. Green ones are already in your passport.</p><button id="go" hidden>Take me there</button></div></div></div></div>
-<div class="panel" id="book" hidden role="dialog" aria-label="Passport"><div class="sheet"><header><h2>Island passport</h2><button id="bPx"></button><button id="bMute">Sound on</button><button class="x">Close</button></header><p id="bookC"></p><ul id="list"></ul><p id="cred">Roads © OpenStreetMap contributors (ODbL), via Overture Maps. Elevation: Terrain Tiles on AWS (Mapzen, USGS). The island is squished for fun, so do not navigate with it.</p></div></div>
+<div class="panel" id="book" hidden role="dialog" aria-label="Passport"><div class="sheet"><header><h2>Island passport</h2><button id="bHelp"></button><button id="bPx"></button><button id="bMute">Sound on</button><button class="x">Close</button></header><p id="bookC"></p><div id="scroll"><h3 id="memH">Your memories</h3><ul id="mems"></ul><h3>Around the island</h3><ul id="list"></ul><p id="cred">Roads © OpenStreetMap contributors (ODbL), via Overture Maps. Elevation: Terrain Tiles on AWS (Mapzen, USGS). The island is squished for fun, so do not navigate with it.</p></div></div></div>
+<div class="panel" id="memo" hidden role="dialog" aria-label="Save a memory"><form class="sheet" id="mForm"><header><h2>What happened here?</h2><button type="button" class="x">Close</button></header><div id="mBody">
+  <label for="mName">Name this place</label><input id="mName" maxlength="34" autocomplete="off" placeholder="Grandma’s house">
+  <label for="mText">The memory</label><textarea id="mText" rows="3" maxlength="280" placeholder="Mango tree out back, everybody on the lanai"></textarea>
+  <label for="mPhoto">A photo, if you have one</label><input id="mPhoto" type="file" accept="image/*"><img id="mPrev" alt="Your photo" hidden>
+  <p id="mErr" role="alert"></p><button id="mSave">Light a lantern here</button><p id="mNote">Saved only in this browser, on this device.</p></div></form></div>
 <script type="module" src="main.js"></script>
 </body>
 </html>
